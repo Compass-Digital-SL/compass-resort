@@ -2,7 +2,7 @@
   "name": "compass-resort",
   "version": "1.0.0",
   "private": true,
-  "description": "Rathgala, a fictional cove resort landing page. A Compass Digital portfolio concept.",
+  "description": "Kottamba, a fictional cove resort landing page. A Compass Digital portfolio concept.",
   "type": "module",
   "scripts": {
     "test": "node --test"

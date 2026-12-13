@@ -5,7 +5,6 @@ Checked 2026-12-13.
 ## Libraries (copied from the official npm packages into `assets/vendor/`)
 
 - GSAP 3.15.1 and ScrollTrigger: https://gsap.com, free under the GSAP standard licence (https://gsap.com/standard-license).
-- three.js r171 (`three@0.171.0`, `three.module.min.js` and `three.core.min.js`): https://threejs.org, MIT licence.
 
 ## Fonts (self-hosted from Fontsource npm packages)
 
@@ -18,8 +17,8 @@ Checked 2026-12-13.
 
 ## Imagery
 
-- The 3D scene is generated in code; no models or textures are downloaded.
-- `assets/img/scene-poster.webp` and `assets/og.jpg` are illustrations drawn for this concept.
+- `assets/img/kottamba-cove-*.webp` and `assets/og.jpg` are rendered for this concept from a 3D model built in code
+  (three.js r171, MIT licence, used only at render time; see `tools/render/`). No models or textures are downloaded.
 - No stock photographs are used. No image shows a real property, real staff or real guests.
 
 ## Method

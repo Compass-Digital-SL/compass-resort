@@ -44,7 +44,9 @@ test('every local asset path exists', () => {
     .filter((p) => !p.startsWith('http') && !p.startsWith('mailto'));
   assert.ok(refs.length > 5);
   for (const ref of refs) assert.ok(existsSync(join(root, ref)), `missing ${ref}`);
-  assert.ok(existsSync(join(root, 'assets/vendor/three.core.min.js')));
+  for (const m of html.matchAll(/srcset="([^"]+)"/g)) {
+    for (const part of m[1].split(',')) assert.ok(existsSync(join(root, part.trim().split(' ')[0])), `missing ${part}`);
+  }
 });
 
 test('no placeholder text or invented contacts', () => {
@@ -70,9 +72,13 @@ test('JSON-LD parses and says it is a concept', () => {
   assert.equal(JSON.stringify(data).match(/aggregateRating|review|telephone|address/i), null);
 });
 
-test('reduced motion and no-WebGL fall back to the still', () => {
+test('the scene is one rendered still that zooms, and reduced motion skips the easing', () => {
+  for (const f of ['kottamba-cove-4000.webp', 'kottamba-cove-2400.webp', 'kottamba-cove-400.webp']) {
+    assert.ok(existsSync(join(root, 'assets/img', f)), f);
+  }
+  assert.match(html, /class="scene-img"/);
+  assert.doesNotMatch(html, /importmap|three\.module/);
+  assert.doesNotMatch(js, /import\(['"]three['"]\)/);
   assert.match(js, /prefers-reduced-motion: reduce/);
-  assert.match(js, /no-3d/);
-  assert.match(css, /\.no-3d \.poster/);
-  assert.ok(existsSync(join(root, 'assets/img/scene-poster.webp')));
+  assert.match(js, /if \(reduceMotion\) \{ current = target; draw\(\); return; \}/);
 });

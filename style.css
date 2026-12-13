@@ -1,4 +1,4 @@
-/* Rathgala concept. Tokens mirror DESIGN.md. */
+/* Kottamba concept. Tokens mirror DESIGN.md. */
 @font-face {
   font-family: "Fraunces";
   src: url("assets/fonts/fraunces-latin.woff2") format("woff2");
@@ -106,12 +106,16 @@ section[id], [id^="ch-"] { scroll-margin-top: var(--header-h); }
   overflow: hidden;
   background: linear-gradient(#DDE0DC, #F3D9C2 62%, #E7C7A6);
 }
-.stage canvas { width: 100%; height: 100%; }
-.poster { display: none; position: absolute; inset: 0; background: url("assets/img/scene-poster.webp") center 62% / cover no-repeat; }
-.no-3d .stage canvas { display: none; }
-.no-3d .poster { display: block; }
-.no-3d .stage { position: fixed; inset: 0; margin: 0; height: 100%; }
-.no-3d .dial { display: none; }
+.scene-frame {
+  position: absolute; left: 0; top: 0;
+  width: 4000px; height: 2500px;
+  transform-origin: 0 0;
+  background: url("assets/img/kottamba-cove-400.webp") center / cover no-repeat;
+}
+.scene-img { width: 100%; height: 100%; max-width: none; }
+.tint { position: absolute; inset: 0; pointer-events: none; }
+.tint-morning { background: linear-gradient(180deg, rgba(178, 198, 214, .55), rgba(214, 222, 226, .25)); mix-blend-mode: soft-light; }
+.tint-dusk { opacity: 0; background: linear-gradient(180deg, rgba(150, 96, 128, .42) 0%, rgba(238, 132, 84, .32) 55%, rgba(132, 70, 58, .38) 100%); mix-blend-mode: multiply; }
 
 .chapter { position: relative; z-index: 1; min-height: 120vh; min-height: 120svh; display: flex; align-items: center; padding: var(--s9) 0; }
 .chapter-hero { min-height: 100vh; min-height: 100svh; align-items: flex-start; padding-top: calc(var(--header-h) + clamp(32px, 9vh, 96px)); }
@@ -201,8 +205,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s4); }
 .footer-row > p:first-child { max-width: 46rem; }
 .footer-links { display: flex; gap: var(--s5); align-items: center; }
-.footer-links a, .motion-toggle { color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
-.motion-toggle { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.footer-links a { color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
 
 /* Phone */
 @media (max-width: 767px) {

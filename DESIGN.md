@@ -1,5 +1,5 @@
 ---
-brand: Rathgala (proposed name, fictional concept)
+brand: Kottamba (fictional concept; the name is the tropical almond tree)
 colors:
   sand: "#F6EEE3"         # ground
   limewash: "#FBF6EF"     # raised surface: panels, form
@@ -22,7 +22,7 @@ motion: { fast: 160ms, medium: 280ms, ease: "cubic-bezier(0.16, 1, 0.3, 1)", scr
 breakpoints: { phone: "max-width 767px", small-phone: "max-width 380px" }
 ---
 
-# Rathgala design notes
+# Kottamba design notes
 
 **Product.** A fictional cove resort whose tiled pavilions step down a red laterite headland to a
 sheltered bay on Sri Lanka's south coast, for couples and small families.
@@ -30,24 +30,24 @@ sheltered bay on Sri Lanka's south coast, for couples and small families.
 **Character.** Sun-warmed, unhurried, tactile.
 
 **World.** The laterite headland itself: red rock cut into terraces, lime-washed walls, clay roof
-tiles, a sand cove with outrigger fishing boats. (Dropped as too obvious: the beach umbrella.)
+tiles, kottamba trees with leaves turning red, a sand cove with outrigger fishing boats. (Dropped as too obvious: the beach umbrella.)
 
-**Moment.** The 3D camera flight across the headland, and the dusk chapter where the light turns
-coral over the bay. Everything else stays quiet: sand ground, limewash panels, one clay accent.
+**Moment.** The rendered cove zooming in to each part of the headland, and the dusk chapter where
+the light turns coral over the bay. Everything else stays quiet: sand ground, limewash panels, one clay accent.
 
 **Signature.** A sun dial in the corner of the story: a small arc with the sun on it and a clock
 that runs from 06:10 to 18:40 as you scroll. The whole page is one day at the cove.
 
 ## Hero, 3D and scroll story
 
-- Hero: full-bleed WebGL scene at first light, copy on the calm sky at top left.
-- 3D: one three.js scene built in code (flat-shaded terraced terrain, shader sea with sun glint,
-  sky dome, instanced pavilions, palms, trees, arrival steps, outrigger boats). No downloaded models.
-- Story: camera flight (pattern 2). One path, one stop per chapter: offshore at dawn, the arrival
-  steps, the rock pool at midday, the pavilions in the afternoon, the top terrace at dusk.
-  The time of day (sky, sun, sea, fog) follows the same scroll.
-- Fallback: reduced motion, no WebGL or a low-power phone shows the still `assets/img/scene-poster.webp`
-  behind the same chapters.
+- Hero: the whole rendered cove, full bleed, copy on a sand wash at top left.
+- 3D: one still (`assets/img/kottamba-cove-*.webp`), rendered from a low-poly 3D model of the
+  headland (terraced terrain, sea with sun glint, pavilions, kottamba trees, palms, arrival steps,
+  outrigger boats). Harsha asked for an image that looks 3D in place of a moving scene.
+- Story: zoom tour. One stop per chapter: the whole cove, the sand and the arrival steps, the pool
+  terrace, the pavilions near the top, then back out over the bay. A light colour wash moves the
+  image from morning to dusk with the scroll.
+- Reduced motion: the image jumps to each chapter's framing without easing.
 
 ## Do
 
