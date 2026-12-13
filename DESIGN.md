@@ -24,34 +24,33 @@ breakpoints: { phone: "max-width 767px", small-phone: "max-width 380px" }
 
 # Kottamba design notes
 
-**Product.** A fictional cove resort whose tiled pavilions step down a red laterite headland to a
-sheltered bay on Sri Lanka's south coast, for couples and small families.
+**Product.** A fictional beach resort on Sri Lanka's south coast, for couples and small families.
 
 **Character.** Sun-warmed, unhurried, tactile.
 
-**World.** The laterite headland itself: red rock cut into terraces, lime-washed walls, clay roof
-tiles, kottamba trees with leaves turning red, a sand cove with outrigger fishing boats. (Dropped as too obvious: the beach umbrella.)
+**World.** One walk from the road to the water: the timber gate, the long hall through the main
+house, a room with a wall of glass, the pool at the edge of the bay, the tiles under the water.
 
-**Moment.** The rendered cove zooming in to each part of the headland, and the dusk chapter where
-the light turns coral over the bay. Everything else stays quiet: sand ground, limewash panels, one clay accent.
+**Moment.** Each transition: the camera moves into a doorway or window and the next real photo
+opens out of it. Everything else stays quiet: sand ground, limewash panels, one clay accent.
 
-**Signature.** A sun dial in the corner of the story: a small arc with the sun on it and a clock
-that runs from 06:10 to 18:40 as you scroll. The whole page is one day at the cove.
+**Signature.** The route: a small pill at the foot of the story (Gate, Hall, Room, Pool, Under)
+that marks where you are on the walk.
 
-## Hero, 3D and scroll story
+## Hero, imagery and scroll story
 
-- Hero: the whole rendered cove, full bleed, copy on a sand wash at top left.
-- 3D: one still (`assets/img/kottamba-cove-*.webp`), rendered from a low-poly 3D model of the
-  headland (terraced terrain, sea with sun glint, pavilions, kottamba trees, palms, arrival steps,
-  outrigger boats). Harsha asked for an image that looks 3D in place of a moving scene.
-- Story: zoom tour. One stop per chapter: the whole cove, the sand and the arrival steps, the pool
-  terrace, the pavilions near the top, then back out over the bay. A light colour wash moves the
-  image from morning to dusk with the scroll.
-- Reduced motion: the image jumps to each chapter's framing without easing.
+- Hero: the gate photo, full bleed, copy on a sand wash at top left.
+- Imagery: five real Unsplash photographs, chosen because each has an opening to go through.
+  Harsha asked on 2026-12-13 for real photos instead of a 3D render, with the scroll going through
+  doors, windows and the pool.
+- Story: zoom-through. Each chapter holds on one photo; scrolling on zooms into its opening while
+  the next photo grows inside it with a soft feathered edge. The last photo, under the water, sways slowly.
+- Depth: on a desktop the scene leans up to about 2 degrees toward the pointer.
+- Reduced motion: no easing, no lean, no sway; each chapter jumps to its photo.
 
 ## Do
 
-- Keep chrome in the neutral ramp; the clay red is for the main action, the roofs and the sun dot.
+- Keep chrome in the neutral ramp; the clay red is for the main action, the chapter labels and the current step of the route.
 - Panels sit on limewash with one soft shadow; text never sits directly on a busy part of the scene.
 - Sentence case everywhere; buttons are a verb and an object.
 

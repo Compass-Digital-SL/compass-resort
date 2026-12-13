@@ -15,11 +15,18 @@ Checked 2026-12-13.
 
 - Lucide (`lucide-static` 1.91.0), ISC licence: arrow-down, waves, leaf, sunset, message-circle, mail, map-pin. Recoloured to the brand's text colour.
 
-## Imagery
+## Photographs
 
-- `assets/img/kottamba-cove-*.webp` and `assets/og.jpg` are rendered for this concept from a 3D model built in code
-  (three.js r171, MIT licence, used only at render time; see `tools/render/`). No models or textures are downloaded.
-- No stock photographs are used. No image shows a real property, real staff or real guests.
+All five are free under the Unsplash License (https://unsplash.com/license), loaded from
+images.unsplash.com and credited in the page footer. They show other places, not Kottamba.
+
+- Gate: "Modern resort entrance with palm trees and ocean view" by Kirke Kiki, https://unsplash.com/photos/gm2Ehgl6jG8
+- Hall: "Hallway leading to a tropical beach with palm trees" by Duc Van, https://unsplash.com/photos/8GrEHOq7l68
+- Room: "View of the ocean and infinity pool from a modern indoor living space" by Rosemary Media, https://unsplash.com/photos/_LBE5cozDdE
+- Pool: "Infinity pool overlooking the ocean with palm trees" by Tommaso Ubezio, https://unsplash.com/photos/_hPk30C7LVE
+- Under: "An underwater view of a blue tiled swimming pool with a drain" by Clark Tai, https://unsplash.com/photos/nq18MYhxdGs
+
+The earlier 3D-rendered version of the page is in the git history (commit b15b5fa).
 
 ## Method
 

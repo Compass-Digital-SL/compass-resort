@@ -104,18 +104,18 @@ section[id], [id^="ch-"] { scroll-margin-top: var(--header-h); }
   height: 100vh; height: 100svh;
   margin-bottom: -100vh; margin-bottom: -100svh;
   overflow: hidden;
-  background: linear-gradient(#DDE0DC, #F3D9C2 62%, #E7C7A6);
+  background: #CBB8A3;
 }
-.scene-frame {
+.scene { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+.layer {
   position: absolute; left: 0; top: 0;
-  width: 4000px; height: 2500px;
-  transform-origin: 0 0;
-  background: url("assets/img/kottamba-cove-400.webp") center / cover no-repeat;
+  transform-origin: 0 0; will-change: transform, opacity;
+  visibility: hidden;
+  background: #22404A;
 }
-.scene-img { width: 100%; height: 100%; max-width: none; }
-.tint { position: absolute; inset: 0; pointer-events: none; }
-.tint-morning { background: linear-gradient(180deg, rgba(178, 198, 214, .55), rgba(214, 222, 226, .25)); mix-blend-mode: soft-light; }
-.tint-dusk { opacity: 0; background: linear-gradient(180deg, rgba(150, 96, 128, .42) 0%, rgba(238, 132, 84, .32) 55%, rgba(132, 70, 58, .38) 100%); mix-blend-mode: multiply; }
+.layer picture, .layer img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.layer-under img { animation: sway 9s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+@keyframes sway { from { transform: scale(1) translateY(0); } to { transform: scale(1.04) translateY(-1.2%); } }
 
 .chapter { position: relative; z-index: 1; min-height: 120vh; min-height: 120svh; display: flex; align-items: center; padding: var(--s9) 0; }
 .chapter-hero { min-height: 100vh; min-height: 100svh; align-items: flex-start; padding-top: calc(var(--header-h) + clamp(32px, 9vh, 96px)); }
@@ -154,19 +154,22 @@ section[id], [id^="ch-"] { scroll-margin-top: var(--header-h); }
 .sample-note { margin-top: var(--s4); font-size: .8125rem; color: var(--ink-3); }
 .panel .sample-note { color: var(--ink-3); }
 
-/* Signature: the sun dial */
-.dial {
-  position: absolute; left: var(--gutter); bottom: calc(var(--s6) + env(safe-area-inset-bottom));
-  width: 132px; color: var(--ink);
+/* Signature: the route, which step of the walk you are on */
+.route {
+  position: absolute; left: var(--gutter); bottom: calc(var(--s6) + env(safe-area-inset-bottom)); z-index: 10;
+  list-style: none; margin: 0; padding: var(--s3) var(--s4);
+  display: flex; gap: var(--s4);
+  background: var(--limewash); border-radius: 999px;
+  box-shadow: var(--shadow-panel);
+  font-size: .8125rem; color: var(--ink-3);
 }
-.dial svg { width: 120px; height: 64px; overflow: visible; }
-@media (min-width: 768px) { .dial.is-right { left: auto; right: var(--gutter); text-align: right; } .dial.is-right svg { margin-left: auto; display: block; } }
-.dial-arc { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 2 4; }
-.dial-sea { stroke: var(--ink-2); stroke-width: 1; }
-.dial-sun { fill: var(--tile); }
-.dial-time { margin-top: var(--s2); font-size: .875rem; line-height: 1.3; color: var(--ink); }
-.dial-clock { font-variant-numeric: tabular-nums; font-weight: 500; }
-.dial-label { color: var(--ink-2); }
+.route li { position: relative; padding-left: 14px; transition: color var(--t-med) var(--ease); }
+.route li::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: currentColor; opacity: .45; transition: transform var(--t-med) var(--ease), opacity var(--t-med); }
+.route li.is-on { color: var(--tile); font-weight: 500; }
+.route li.is-on::before { opacity: 1; transform: scale(1.5); }
+@media (min-width: 768px) { .route.is-right { left: auto; right: var(--gutter); } }
+
+.panel .kicker, .kicker { font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tile); font-weight: 500; margin-bottom: var(--s3); }
 
 /* Plan */
 .plan { position: relative; z-index: 2; background: var(--sand); padding: var(--s9) 0; border-top: 1px solid var(--hairline); }
@@ -217,8 +220,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
   .chapter-hero { align-items: flex-start; padding-bottom: var(--s8); }
   .chapter-hero::before { background: linear-gradient(180deg, rgba(246, 238, 227, .85) 0%, rgba(246, 238, 227, .6) 55%, rgba(246, 238, 227, 0) 80%); }
   .chapter-right .wrap, .chapter-left .wrap { justify-content: center; }
-  .dial { bottom: calc(var(--s4) + env(safe-area-inset-bottom)); left: auto; right: var(--gutter); width: 110px; }
-  .dial svg { width: 96px; height: 52px; }
+  .route { left: 50%; transform: translateX(-50%); bottom: calc(var(--s3) + env(safe-area-inset-bottom)); gap: var(--s3); padding: var(--s2) var(--s3); font-size: .75rem; }
   .plan-grid { grid-template-columns: 1fr; }
   .contact-list li { grid-template-columns: 20px 5.5rem 1fr; }
 }
@@ -227,5 +229,6 @@ input[aria-invalid="true"] { border-color: var(--error); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .layer-under img { animation: none; }
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
 }

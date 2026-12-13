@@ -62,7 +62,7 @@ function buildSummary(data) {
     `Arriving: ${dateFmt.format(start)}`,
     `Leaving: ${dateFmt.format(end)} (${nights} ${nights === 1 ? 'night' : 'nights'})`,
     `Guests: ${data.adults} ${Number(data.adults) === 1 ? 'adult' : 'adults'}${children ? `, ${children} ${children === 1 ? 'child' : 'children'}` : ''}`,
-    `Pavilion: ${data.pavilion}`,
+    `Room: ${data.pavilion}`,
     `Name: ${data.name}`
   ];
   if (data.note.trim()) lines.push(`Note: ${data.note.trim()}`);
@@ -106,60 +106,33 @@ form.addEventListener('submit', (event) => {
   else window.open(url, '_blank', 'noopener');
 });
 
-/* ---------- Sun dial (signature) ---------- */
-const dialEl = document.querySelector('.dial');
-const dialSun = document.querySelector('.dial-sun');
-const dialClock = document.querySelector('.dial-clock');
-const dialLabel = document.querySelector('.dial-label');
-const timeFmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
-const DAY_START = 370;   // 06:10
-const DAY_END = 1120;    // 18:40
-const LABELS = [[0, 'first light'], [0.18, 'morning'], [0.42, 'midday'], [0.66, 'afternoon'], [0.9, 'dusk']];
-let lastMinute = -1;
-function updateDial(u) {
-  const angle = Math.PI * (1 - u);
-  dialSun.setAttribute('cx', (60 + 52 * Math.cos(angle)).toFixed(2));
-  dialSun.setAttribute('cy', (58 - 52 * Math.sin(angle)).toFixed(2));
-  const minutes = Math.round(DAY_START + (DAY_END - DAY_START) * u);
-  if (minutes !== lastMinute) {
-    lastMinute = minutes;
-    const d = new Date(2026, 0, 1, Math.floor(minutes / 60), minutes % 60);
-    dialClock.textContent = timeFmt.format(d);
-    let label = LABELS[0][1];
-    for (const [at, name] of LABELS) if (u >= at) label = name;
-    dialLabel.textContent = label;
-  }
-}
-
-/* ---------- Scene: one 3D-rendered still of the cove that zooms as you scroll ---------- */
-// Each chapter frames one part of the image. fx/fy: the spot in the image (0 to 1),
-// z: zoom over a full cover fit, sx/sy: where that spot lands on screen (0 to 1).
-const STOPS = {
-  wide: [
-    { fx: 0.50, fy: 0.50, z: 1.00, sx: 0.50, sy: 0.50 },   // hero: the whole cove
-    { fx: 0.41, fy: 0.58, z: 1.85, sx: 0.34, sy: 0.55 },   // arrival: the sand and the foot of the steps
-    { fx: 0.64, fy: 0.47, z: 2.25, sx: 0.68, sy: 0.52 },   // pool terrace
-    { fx: 0.52, fy: 0.30, z: 1.85, sx: 0.34, sy: 0.42 },   // pavilions near the top of the rock
-    { fx: 0.46, fy: 0.52, z: 1.12, sx: 0.55, sy: 0.50 }    // dusk: back out over the bay
-  ],
-  narrow: [
-    { fx: 0.56, fy: 0.46, z: 1.00, sx: 0.50, sy: 0.62 },
-    { fx: 0.42, fy: 0.60, z: 1.45, sx: 0.50, sy: 0.34 },
-    { fx: 0.64, fy: 0.47, z: 1.70, sx: 0.50, sy: 0.32 },
-    { fx: 0.52, fy: 0.29, z: 1.45, sx: 0.50, sy: 0.34 },
-    { fx: 0.50, fy: 0.52, z: 1.05, sx: 0.50, sy: 0.40 }
-  ]
-};
-const IMG_W = 4000, IMG_H = 2500;
+/* ---------- Scene: real photos you walk through, one opening at a time ---------- */
+// Each photo has an opening the camera moves into: fx/fy is its centre (0 to 1 across the photo),
+// kw/kh how much of the photo's width and height it fills. While you zoom into a photo's opening,
+// the next photo grows inside that opening until it fills the screen, then the walk goes on from there.
+const LAYERS = [
+  { fx: 0.56, fy: 0.50, kw: 0.36, kh: 0.44 },   // gate: through the timber gateway
+  { fx: 0.516, fy: 0.42, kw: 0.35, kh: 0.44 },  // hall: out through the far end
+  { fx: 0.505, fy: 0.44, kw: 0.24, kh: 0.62 },  // room: through the middle glass door
+  { fx: 0.74, fy: 0.80, kw: 0.30, kh: 0.30 },   // pool: down into the water
+  { fx: 0.50, fy: 0.55 }                        // under: the end of the walk
+];
 
 const story = document.getElementById('story');
 const stage = story.querySelector('.stage');
-const frame = stage.querySelector('.scene-frame');
-const tintMorning = stage.querySelector('.tint-morning');
-const tintDusk = stage.querySelector('.tint-dusk');
+const scene = stage.querySelector('.scene');
+const layerEls = [...scene.querySelectorAll('.layer')];
+const routeItems = [...stage.querySelectorAll('.route li')];
+const routeEl = stage.querySelector('.route');
 const chapters = [...story.querySelectorAll('.chapter')];
 const ease = (t) => t * t * (3 - 2 * t);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ramp = (t, a, b) => ease(clamp((t - a) / (b - a), 0, 1));
+
+layerEls.forEach((el, i) => {
+  LAYERS[i].W = parseFloat(el.style.width);
+  LAYERS[i].H = parseFloat(el.style.height);
+});
 
 let scrollStops = chapters.map((_, i) => i / (chapters.length - 1));
 let vw = innerWidth, vh = innerHeight;
@@ -171,7 +144,7 @@ function measure() {
   scrollStops = chapters.map((ch, i) => (i === 0 ? 0 : clamp((ch.offsetTop + ch.offsetHeight / 2 - vh / 2) / len, 0, 1)));
 }
 
-// Scroll progress (0 to 1) to a position along the stops (0 to number of stops - 1)
+// Scroll progress (0 to 1) to a position along the walk (0 = gate ... 4 = under)
 function progressToStop(p) {
   for (let i = 0; i < scrollStops.length - 1; i++) {
     const a = scrollStops[i], b = scrollStops[i + 1];
@@ -180,33 +153,77 @@ function progressToStop(p) {
   return scrollStops.length - 1;
 }
 
-function frameAt(s) {
-  const list = vw < 768 ? STOPS.narrow : STOPS.wide;
-  const i = Math.min(list.length - 2, Math.floor(s));
-  const t = s - i;
-  const a = list[i], b = list[i + 1];
-  const mix = (k) => a[k] + (b[k] - a[k]) * t;
-  // Zoom moves on a log scale so it feels even going in and out
-  const z = Math.exp(Math.log(a.z) + (Math.log(b.z) - Math.log(a.z)) * t);
-  const cover = Math.max(vw / IMG_W, vh / IMG_H);
-  const scale = cover * z;
-  const w = IMG_W * scale, h = IMG_H * scale;
-  const tx = clamp(mix('sx') * vw - mix('fx') * w, vw - w, 0);
-  const ty = clamp(mix('sy') * vh - mix('fy') * h, vh - h, 0);
-  return { scale, tx, ty };
+const coverOf = (L) => Math.max(vw / L.W, vh / L.H);
+// How far to zoom before the opening fills the screen
+function zoomThrough(L) {
+  const c = coverOf(L);
+  return clamp(Math.max(vw / (L.kw * L.W * c), vh / (L.kh * L.H * c)), 1.6, 4.5);
 }
 
-let current = 0, target = 0, raf = 0;
+// Where every photo sits at position s along the walk
+function frameAt(s) {
+  const last = LAYERS.length - 1;
+  const i = Math.min(last, Math.floor(s));
+  const t = i === last ? 0 : s - i;
+  const L = LAYERS[i];
+  const cx = vw / 2, cy = vh / 2;
+  const c = coverOf(L);
+  const Z = i === last ? 1 : zoomThrough(L);
+  const z = Math.pow(Z, t);
+  const w0 = L.W * c, h0 = L.H * c;
+  // The opening starts wherever it falls in the centred photo and drifts to the middle of the screen
+  const p0x = (vw - w0) / 2 + L.fx * w0, p0y = (vh - h0) / 2 + L.fy * h0;
+  const k = ease(t);
+  const ax = p0x + (cx - p0x) * k, ay = p0y + (cy - p0y) * k;
+  const w = w0 * z, h = h0 * z;
+  const tx = clamp(ax - L.fx * w, vw - w, 0);
+  const ty = clamp(ay - L.fy * h, vh - h, 0);
+  const out = [{ i, scale: c * z, tx, ty, opacity: 1, mask: 100 }];
+  if (i < last && t > 0) {
+    const N = LAYERS[i + 1];
+    const r = z / Z;                          // the next photo grows with the opening
+    const scale = coverOf(N) * r;
+    const nw = N.W * scale, nh = N.H * scale;
+    const fxs = tx + L.fx * w, fys = ty + L.fy * h;
+    const t2 = t * t;
+    const ncx = fxs + (cx - fxs) * t2, ncy = fys + (cy - fys) * t2;
+    out.push({
+      i: i + 1, scale, tx: ncx - nw / 2, ty: ncy - nh / 2,
+      opacity: ramp(t, 0.28, 0.78),
+      mask: 46 + 54 * ramp(t, 0.45, 1)       // soft edge that opens out to a full frame
+    });
+  }
+  return out;
+}
+
+let current = 0, target = 0, raf = 0, lastRoute = -1;
 function draw() {
-  const { scale, tx, ty } = frameAt(current);
-  frame.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(5)})`;
-  const u = current / (chapters.length - 1);   // the day, 0 = first light, 1 = dusk
-  tintMorning.style.opacity = (1 - clamp(u / 0.4, 0, 1)).toFixed(3);
-  tintDusk.style.opacity = clamp((u - 0.6) / 0.4, 0, 1).toFixed(3);
-  updateDial(u);
-  // Keep the dial clear of the chapter's panel: on chapters whose panel sits left, it moves right
-  const near = chapters[Math.round(current)];
-  dialEl.classList.toggle('is-right', !!near && near.classList.contains('chapter-left'));
+  const shown = frameAt(current);
+  const on = new Set(shown.map((f) => f.i));
+  layerEls.forEach((el, i) => { if (!on.has(i)) el.style.visibility = 'hidden'; });
+  shown.forEach((f) => {
+    const el = layerEls[f.i];
+    el.style.visibility = 'visible';
+    el.style.zIndex = String(f.i + 1);
+    el.style.opacity = f.opacity.toFixed(3);
+    el.style.transform = `translate3d(${f.tx.toFixed(2)}px, ${f.ty.toFixed(2)}px, 0) scale(${f.scale.toFixed(5)})`;
+    if (f.mask >= 99.9) {
+      el.style.removeProperty('-webkit-mask-image');
+      el.style.removeProperty('mask-image');
+    } else {
+      const m = `radial-gradient(farthest-corner at 50% 50%, #000 ${(f.mask * 0.62).toFixed(1)}%, transparent ${f.mask.toFixed(1)}%)`;
+      el.style.webkitMaskImage = m;
+      el.style.maskImage = m;
+    }
+  });
+  const step = clamp(Math.round(current), 0, routeItems.length - 1);
+  if (step !== lastRoute) {
+    lastRoute = step;
+    routeItems.forEach((li, i) => li.classList.toggle('is-on', i === step));
+  }
+  // Keep the route clear of the chapter's panel: on chapters whose panel sits left, it moves right
+  const near = chapters[step];
+  routeEl.classList.toggle('is-right', !!near && near.classList.contains('chapter-left'));
 }
 function tick() {
   current += (target - current) * 0.12;
@@ -230,6 +247,21 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', () => { measure(); onScroll(); current = target; draw(); });
 addEventListener('load', () => { measure(); onScroll(); });
 
+/* Depth: the scene leans a little toward the pointer, like looking through a real doorway */
+if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let lx = 0, ly = 0, px = 0, py = 0, tiltRaf = 0;
+  const lean = () => {
+    px += (lx - px) * 0.08; py += (ly - py) * 0.08;
+    scene.style.transform = `perspective(1400px) rotateY(${(px * 2.2).toFixed(3)}deg) rotateX(${(-py * 1.6).toFixed(3)}deg) scale(1.045)`;
+    tiltRaf = Math.abs(lx - px) + Math.abs(ly - py) > 0.001 ? requestAnimationFrame(lean) : 0;
+  };
+  addEventListener('pointermove', (e) => {
+    lx = e.clientX / innerWidth - 0.5;
+    ly = e.clientY / innerHeight - 0.5;
+    if (!tiltRaf) tiltRaf = requestAnimationFrame(lean);
+  }, { passive: true });
+}
+
 /* Chapter entrances */
 function whenGsap() {
   return new Promise((resolve) => {
@@ -250,4 +282,4 @@ whenGsap().then(() => {
   });
 });
 
-window.__kottamba = { frameAt, progressToStop, get current() { return current; } };
+window.__kottamba = { frameAt, progressToStop, zoomThrough, LAYERS, get current() { return current; } };

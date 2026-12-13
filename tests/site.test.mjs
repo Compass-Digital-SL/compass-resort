@@ -45,7 +45,7 @@ test('every local asset path exists', () => {
   assert.ok(refs.length > 5);
   for (const ref of refs) assert.ok(existsSync(join(root, ref)), `missing ${ref}`);
   for (const m of html.matchAll(/srcset="([^"]+)"/g)) {
-    for (const part of m[1].split(',')) assert.ok(existsSync(join(root, part.trim().split(' ')[0])), `missing ${part}`);
+    for (const part of m[1].split(',').filter((x) => !x.trim().startsWith('http'))) assert.ok(existsSync(join(root, part.trim().split(' ')[0])), `missing ${part}`);
   }
 });
 
@@ -78,13 +78,17 @@ test('JSON-LD parses and says it is a concept', () => {
   assert.equal(JSON.stringify(data).match(/aggregateRating|review|telephone|address/i), null);
 });
 
-test('the scene is one rendered still that zooms, and reduced motion skips the easing', () => {
-  for (const f of ['kottamba-cove-4000.webp', 'kottamba-cove-2400.webp', 'kottamba-cove-400.webp']) {
-    assert.ok(existsSync(join(root, 'assets/img', f)), f);
+test('the scene is a walk through five real Unsplash photos, credited, and reduced motion skips the easing', () => {
+  const layers = html.match(/<div class="layer layer-\w+"/g) || [];
+  assert.equal(layers.length, 5);
+  const photos = [...html.matchAll(/<img src="(https:\/\/images\.unsplash\.com\/photo-[\w-]+)\?/g)].map((m) => m[1]);
+  assert.equal(new Set(photos).size, 5, 'five different photos');
+  for (const who of ['@kikikirke', '@duke91', '@rosemarymedia', '@tommasoubezio', '@clarktai']) {
+    assert.match(html, new RegExp(`unsplash\\.com/${who}\\?`), `credit for ${who}`);
   }
-  assert.match(html, /class="scene-img"/);
-  assert.doesNotMatch(html, /importmap|three\.module/);
-  assert.doesNotMatch(js, /import\(['"]three['"]\)/);
+  assert.match(html, /Unsplash stock of other places/);
+  assert.doesNotMatch(html + css, /kottamba-cove|scene-img|3D render/);
+  assert.match(js, /const LAYERS = \[/);
   assert.match(js, /prefers-reduced-motion: reduce/);
   assert.match(js, /if \(reduceMotion\) \{ current = target; draw\(\); return; \}/);
 });
