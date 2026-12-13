@@ -105,6 +105,7 @@ form.addEventListener('submit', (event) => {
 });
 
 /* ---------- Sun dial (signature) ---------- */
+const dialEl = document.querySelector('.dial');
 const dialSun = document.querySelector('.dial-sun');
 const dialClock = document.querySelector('.dial-clock');
 const dialLabel = document.querySelector('.dial-label');
@@ -201,6 +202,9 @@ function draw() {
   tintMorning.style.opacity = (1 - clamp(u / 0.4, 0, 1)).toFixed(3);
   tintDusk.style.opacity = clamp((u - 0.6) / 0.4, 0, 1).toFixed(3);
   updateDial(u);
+  // Keep the dial clear of the chapter's panel: on chapters whose panel sits left, it moves right
+  const near = chapters[Math.round(current)];
+  dialEl.classList.toggle('is-right', !!near && near.classList.contains('chapter-left'));
 }
 function tick() {
   current += (target - current) * 0.12;

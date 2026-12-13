@@ -121,6 +121,7 @@ section[id], [id^="ch-"] { scroll-margin-top: var(--header-h); }
 .chapter-hero { min-height: 100vh; min-height: 100svh; align-items: flex-start; padding-top: calc(var(--header-h) + clamp(32px, 9vh, 96px)); }
 .chapter-hero::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
   background: linear-gradient(100deg, rgba(246, 238, 227, .82) 0%, rgba(246, 238, 227, .55) 38%, rgba(246, 238, 227, 0) 62%);
 }
 .chapter-hero .wrap { position: relative; }
@@ -159,6 +160,7 @@ section[id], [id^="ch-"] { scroll-margin-top: var(--header-h); }
   width: 132px; color: var(--ink);
 }
 .dial svg { width: 120px; height: 64px; overflow: visible; }
+@media (min-width: 768px) { .dial.is-right { left: auto; right: var(--gutter); text-align: right; } .dial.is-right svg { margin-left: auto; display: block; } }
 .dial-arc { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 2 4; }
 .dial-sea { stroke: var(--ink-2); stroke-width: 1; }
 .dial-sun { fill: var(--tile); }
