@@ -507,18 +507,18 @@ function startScene(THREE) {
   /* Camera flight: one path through the scene, one stop per chapter */
   const P = (x, y, z) => new THREE.Vector3(x, y, z);
   const camPath = new THREE.CatmullRomCurve3([
-    P(-70, 30, 170),   // hero: offshore at first light
+    P(-34, 24, 128),   // hero: offshore at first light
     P(-6, 9, 64),      // arrival: low over the bay, facing the steps
     P(poolSpot.x - 34, poolSpot.y + 12, poolSpot.z + 26),  // pool terrace
     P(96, 40, 58),     // pavilions from the east
-    P(70, 46, -22),    // dusk: high on the headland looking west over the bay
+    P(92, 54, -30),    // dusk: on the top terrace edge, looking west over the bay
   ], false, 'centripetal');
   const lookPath = new THREE.CatmullRomCurve3([
-    P(16, 18, 0),
+    P(10, 14, 4),
     P(30, 10, 8),
     P(poolSpot.x, poolSpot.y, poolSpot.z),
     P(42, 14, 12),
-    P(-60, 8, 90),
+    P(-40, 6, 90),
   ], false, 'centripetal');
   if (isSmall) {
     // Pull back on phones so the headland fits a tall screen
