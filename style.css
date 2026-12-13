@@ -218,7 +218,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
   .nav a:not(.nav-cta) { display: none; }
   .chapter { min-height: 110svh; align-items: flex-end; padding-bottom: calc(var(--s8) + 96px); }
   .chapter-hero { align-items: flex-start; padding-bottom: var(--s8); }
-  .chapter-hero::before { background: linear-gradient(180deg, rgba(246, 238, 227, .85) 0%, rgba(246, 238, 227, .6) 55%, rgba(246, 238, 227, 0) 80%); }
+  .chapter-hero::before { background: linear-gradient(180deg, rgba(246, 238, 227, .82) 0%, rgba(246, 238, 227, .5) 52%, rgba(246, 238, 227, 0) 74%); }
   .chapter-right .wrap, .chapter-left .wrap { justify-content: center; }
   .route { left: 50%; transform: translateX(-50%); bottom: calc(var(--s3) + env(safe-area-inset-bottom)); gap: var(--s3); padding: var(--s2) var(--s3); font-size: .75rem; }
   .plan-grid { grid-template-columns: 1fr; }
