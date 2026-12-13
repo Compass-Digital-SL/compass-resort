@@ -57,11 +57,17 @@ test('no placeholder text or invented contacts', () => {
   assert.doesNotMatch(visible, /review|testimonial|★|rating/i);
 });
 
-test('CONFIG values are empty strings', () => {
+test('CONFIG holds the Compass Digital contacts from the registry, nothing invented', () => {
   const block = js.match(/const CONFIG = \{([\s\S]*?)\};/)[1];
-  const values = [...block.matchAll(/(\w+):\s*'([^']*)'/g)];
-  assert.equal(values.length, 5);
-  for (const [, key, value] of values) assert.equal(value, '', `${key} should be empty`);
+  const values = Object.fromEntries([...block.matchAll(/(\w+):\s*'([^']*)'/g)].map((m) => [m[1], m[2]]));
+  assert.deepEqual(values, {
+    whatsapp: '94763651998',
+    whatsappLabel: '+94 76 365 1998',
+    email: 'info@compassdigital.space',
+    phone: '+94 76 365 1998',
+    address: 'Colombo, Sri Lanka',
+    instagram: ''
+  });
 });
 
 test('JSON-LD parses and says it is a concept', () => {

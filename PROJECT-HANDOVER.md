@@ -3,9 +3,8 @@
 ## Replace before a real launch
 
 - Brand name "Kottamba" was chosen by Harsha on 2026-12-13.
-- `script.js` lines 2 to 8, `CONFIG.whatsapp`: WhatsApp number, digits with country code. Empty now, so the form opens WhatsApp without a recipient.
-- `script.js`, `CONFIG.email`: reply email. Empty now, so the email button opens a blank recipient.
-- `script.js`, `CONFIG.phone`, `CONFIG.address`, `CONFIG.instagram`: empty; the page shows "to be added".
+- `script.js`, `CONFIG`: holds Compass Digital's own contacts (WhatsApp +94 76 365 1998, info@compassdigital.space, Colombo, Sri Lanka), per Harsha on 2026-12-13, so enquiries from the showcase reach the studio. Replace them with the client's before a real launch. `whatsapp` is digits with country code; `whatsappLabel` is how it is shown.
+- `script.js`, `CONFIG.instagram`: empty (Compass Digital's social links are still placeholders), so it is not shown.
 - `index.html`, the pavilion list (`data-sample`): Rock pavilion, Terrace pavilion, Headland house are sample data.
 - `index.html`, chapter copy: the pool, the boats and the dinner terrace describe the concept, not a real property.
 - `assets/img/kottamba-cove-*.webp` and `assets/og.jpg`: a 3D render made for the concept. Real photographs or a real 3D model of a real property would replace them.

@@ -1,9 +1,11 @@
-// Kottamba concept landing page. Fill CONFIG before a real launch (see PROJECT-HANDOVER.md).
+// Kottamba concept landing page. Contacts are Compass Digital's own (Harsha, 2026-12-13:
+// use Compass Digital details on every landing page). Swap them for a client's before a real launch.
 const CONFIG = {
-  whatsapp: '',   // digits only, with country code
-  email: '',
-  phone: '',
-  address: '',
+  whatsapp: '94763651998',          // digits only, with country code
+  whatsappLabel: '+94 76 365 1998', // how the number is shown
+  email: 'info@compassdigital.space',
+  phone: '+94 76 365 1998',
+  address: 'Colombo, Sri Lanka',
   instagram: ''
 };
 
@@ -18,7 +20,7 @@ onScrollHeader();
 
 /* ---------- Contacts: empty values show a visible "to be added" state ---------- */
 document.querySelectorAll('[data-config]').forEach((el) => {
-  const value = CONFIG[el.dataset.config];
+  const value = CONFIG[el.dataset.config + 'Label'] || CONFIG[el.dataset.config];
   if (value) {
     el.textContent = value;
   } else {
